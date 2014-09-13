@@ -1,4 +1,4 @@
-Welcome to the RoguMmek wiki!
+Welcome to the RogueMek wiki!
 
 Here is the first actual screenshot:
 
