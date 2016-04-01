@@ -3,6 +3,8 @@
 |-
 ! Weapon Name !! Short Name !! Heat !! Damage !! Cycle !! Min Range !! Short Range !! Medium Range !! Long Range
 |-
+| Flamer || FLAMR || 3 || 2 || 1 || 0 || 1 || 2 || 3
+|-
 | Small Laser || SLAS || 1 || 3 || 1 || 0 || 1 || 2 || 3
 |-
 | Medium Laser || MLAS || 3 || 5 || 1 || 0 || 3 || 6 || 9
@@ -10,8 +12,6 @@
 | Large Laser || LLAS || 5 || 8 || 2 || 0 || 5 || 10 || 15
 |-
 | Particle Projection Cannon || PPC || 7 || 10 || 2 || 3 || 6 || 12 || 18
-|-
-| Flamer || FLAMR || 3 || 2 || 1 || 0 || 1 || 2 || 3
 |}
 
 === Ballistic Weapons ===
@@ -19,15 +19,15 @@
 |-
 ! Weapon Name !! Short Name !! Heat !! Damage !! Cycle !! Min Range !! Short Range !! Medium Range !! Long Range
 |-
-| Auto Cannon 20 || AC/20 || 7 || 20 || 2 || 0 || 3 || 6 || 9
-|-
-| Auto Cannon 10 || AC/10 || 3 || 10 || 2 || 0 || 5 || 10 || 15
-|-
-| Auto Cannon 5 || AC/5 || 1 || 5 || 2 || 3 || 6 || 12 || 18
+| Machine Gun || MGUN || 0 || 2 || 1 || 0 || 1 || 2 || 3
 |-
 | Auto Cannon 2 || AC/2 || 1 || 2 || 2 || 4 || 8 || 16 || 24
 |-
-| Machine Gun || MGUN || 0 || 2 || 1 || 0 || 1 || 2 || 3
+| Auto Cannon 5 || AC/5 || 1 || 5 || 2 || 3 || 6 || 12 || 18
+|-
+| Auto Cannon 10 || AC/10 || 3 || 10 || 2 || 0 || 5 || 10 || 15
+|-
+| Auto Cannon 20 || AC/20 || 7 || 20 || 2 || 0 || 3 || 6 || 9
 |}
 
 === Missile Weapons ===
@@ -35,18 +35,20 @@
 |-
 ! Weapon Name !! Short Name !! Heat !! Damage !! Cycle !! Min Range !! Short Range !! Medium Range !! Long Range
 |-
-| Long Range Missile 20 || LRM20 || 6 || 1 || 2 || 6 || 7 || 14 || 21
+| Short Range Missile 2 || SRM2 || 2 || 2x2* || 2 || 0 || 3 || 6 || 9
 |-
-| Long Range Missile 15 || LRM15 || 5 || 1 || 2 || 6 || 7 || 14 || 21
+| Short Range Missile 4 || SRM4 || 3 || 2x4* || 2 || 0 || 3 || 6 || 9
 |-
-| Long Range Missile 10 || LRM10 || 4 || 1 || 2 || 6 || 7 || 14 || 21
+| Short Range Missile 6 || SRM6 || 4 || 2x6* || 2 || 0 || 3 || 6 || 9
 |-
-| Long Range Missile 5 || LRM5 || 2 || 1 || 2 || 6 || 7 || 14 || 21
+| Long Range Missile 5 || LRM5 || 2 || 1x5* || 2 || 6 || 7 || 14 || 21
 |-
-| Short Range Missile 6 || SRM6 || 4 || 2 || 2 || 0 || 3 || 6 || 9
+| Long Range Missile 10 || LRM10 || 4 || 1x10* || 2 || 6 || 7 || 14 || 21
 |-
-| Short Range Missile 4 || SRM4 || 3 || 2 || 2 || 0 || 3 || 6 || 9
+| Long Range Missile 15 || LRM15 || 5 || 1x15* || 2 || 6 || 7 || 14 || 21
 |-
-| Short Range Missile 2 || SRM2 || 2 || 2 || 2 || 0 || 3 || 6 || 9
+| Long Range Missile 20 || LRM20 || 6 || 1x20* || 2 || 6 || 7 || 14 || 21
 |-
 |}
+
+ * - Missile weapons hit with variable number of missiles up to the indicated number
