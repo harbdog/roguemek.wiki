@@ -51,4 +51,4 @@
 |-
 |}
 
- * - Missile weapons hit with variable number of missiles up to the indicated number
+ * - Missile weapons hit with random number of missiles up to the indicated number
