@@ -1,3 +1,4 @@
+'''[[home | Home]]'''
 ;Gameplay
 : [[Weapons-Cheatsheet | Weapons Cheatsheet]]
 ----
