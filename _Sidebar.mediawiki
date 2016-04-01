@@ -4,4 +4,4 @@
 ----
 ;Deployment (Coming Soon!)
 : Amazon Cloud (AWS)
-: OpenShift
+: OpenShift (RedHat)
