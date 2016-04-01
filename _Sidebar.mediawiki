@@ -3,5 +3,5 @@
 : [[Weapons-Cheatsheet | Weapons Cheatsheet]]
 ----
 ;Deployment (Coming Soon!)
-: Amazon Cloud (AWS)
-: OpenShift (RedHat)
+: AWS (Amazon Cloud)
+: OpenShift (RedHat Cloud)
