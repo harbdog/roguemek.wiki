@@ -2,6 +2,9 @@
 ;Gameplay
 : [[Weapons-Cheatsheet | Weapons Cheatsheet]]
 ----
-;Deployment (Coming Soon!)
+;Server Deployment
+: <span class="plainlinks">[https://github.com/harbdog/roguemek/blob/master/BUILD.info Build from Source]</span>
+: <span class="plainlinks">[https://github.com/harbdog/roguemek/blob/master/DEPLOY.info Deploy to Tomcat]</span>
+;Cloud Deployment (Coming Soon)
 : AWS (Amazon Cloud)
 : OpenShift (RedHat Cloud)
