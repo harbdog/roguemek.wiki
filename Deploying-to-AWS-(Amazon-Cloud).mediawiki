@@ -38,8 +38,8 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 ##: <code>vi roguemek-config.groovy</code>
 ##: <nowiki><do vi thing to copy/paste and modify, then save/quit></nowiki>
 ##* Setup custom admin email/user/password
-##* Customize newUserEnable = "public"
-##* WebSockets used for Staging and Battles don't work.... Set the following variable value in the roguemek-config.groovy:
+##* Customize <code>newUserEnable = "public"</code> - Options are <code>"email"</code>, <code>"public"</code>, <code>"private"</code>, <code>"disable"</code>
+##* WebSockets used for Staging and Battles don't work in AWS currently... Set the following variable value in the roguemek-config.groovy:
 ##*: <code>hpgTransport = "long-polling"</code>
 
 ##: <code>sudo mkdir /opt/roguemek</code>
