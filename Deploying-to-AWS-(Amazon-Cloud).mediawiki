@@ -3,7 +3,7 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 
 === Deployment Instructions ===
 # Create Tomcat 8 Elastic Beanstalk using t2.micro in Free tier, upload RogueMek.war during creation.
-#: https://console.aws.amazon.com/elasticbeanstalk/
+#: https://us-west-2.console.aws.amazon.com/elasticbeanstalk/home
 
 ## After uploading war, select Configure Options. In "Environment" settings, input a domain name
 
