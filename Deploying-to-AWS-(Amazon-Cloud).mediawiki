@@ -94,3 +94,6 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 
 ## If AtmosphereMeteor times out with this error, restart webapp
 ##: <pre>2016-04-05 01:02:51,300 [Timer-0] ERROR conf.AtmosphereMeteorBootStrap$1  - AtmosphereFramework not found: atmosphereMeteor bean not initialized</pre>
+
+=== Updating Instructions ===
+When new releases come out, updating is simple. Just grab the war file from the release and select the "Upload and Deploy" option from the AWS elastic beanstalk dashboard.
