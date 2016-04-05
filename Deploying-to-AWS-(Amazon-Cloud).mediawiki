@@ -1,1 +1,92 @@
-(Coming Soon)
+# Create Tomcat 8 Elastic Beanstalk using t2.micro in Free tier, upload RogueMek.war during creation.
+#: https://console.aws.amazon.com/elasticbeanstalk/
+
+## After uploading war, select Configure Options. In "Environment" settings, input a domain name
+
+## In "Virtual Machines" settings change from t1.micro to t2.micro
+
+## In "Scaling" settings, make sure "single instance" is there, since only 1 instance is in free tier.
+## Then Create App. After a few minutes:
+##: WARN Environment health has transitioned from Pending to Warning. 1 out of 1 instances are impacted. See instance health for details
+##: But then another minute later, it should be OK
+
+## Verify you can login with the default account <code>admin@roguemek.com</code>, password <code>AdminAdmin</code>
+
+#:
+# In EB console webapp, navigate to Configuration, then Software settings to update to 392 max JVM memory and 128 PermGen
+
+#:
+# Need to setup [https://github.com/harbdog/roguemek/blob/master/RogueMek-config.groovy RogueMek-config.groovy] to not have default user/pass and modify other settings
+
+## Install EB CLI tool: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html
+
+##: Create Access ID/Key: https://console.aws.amazon.com/iam/home?#security_credential
+
+##: Config EB CLI tool: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-configuration.html
+
+##: Setup SSH (make sure "ssh" is in PATH): <code>eb ssh --setup</code>
+
+##: NOTE: 'tomcat' user home: <code>/usr/share/tomcat8/</code>
+##: Use sudo to create the config file in /opt/roguemek and make sure the tomcat user has permissions to it after.
+
+## Setup custom [https://github.com/harbdog/roguemek/blob/master/RogueMek-config.groovy RogueMek-config.groovy]
+##: <code>eb ssh</code>
+##: <code>vi roguemek-config.groovy</code>
+##: <nowiki><do vi thing to copy/paste and modify, then save/quit></nowiki>
+##* Setup custom admin email/user/password
+##* Customize newUserEnable = "public"
+##* WebSockets used for Staging and Battles don't work.... Set the following variable value in the roguemek-config.groovy:
+##*: <code>hpgTransport = "long-polling"</code>
+
+##: <code>sudo mkdir /opt/roguemek</code>
+##: <code>sudo cp roguemek-config.groovy /opt/roguemek/</code>
+##: <code>sudo chown tomcat /opt/roguemek/roguemek-config.groovy</code>
+
+## Delete original database with default admin/password
+##: <code>eb ssh</code>
+##: <code>sudo rm /usr/share/tomcat8/roguemekdb.*</code>
+
+## Create environment variable ROGUEMEK_CONFIG
+##: <code>eb setenv ROGUEMEK_CONFIG=/opt/roguemek/roguemek-config.groovy</code>
+
+## In EB console webapp Actions -> Restart App Server to take new configuration  
+
+#:
+# Login with the custom account credentials and play using local H2 database, or continue to next step to configure a persistent database. 
+#* Be aware that if you use an H2 database, it will be deleted if your instance ever gets terminated/deleted, while a persistent database will not. You can backup the H2 database file at its default location of <code>/usr/share/tomcat8/roguemekdb</code>
+
+#:
+# To use a database instead of local H2 data file, in EB console webapp in Data Tier section select "Create a new RDS Database"
+
+#: Select Postgres, latest version
+#: Choose db.t2.micro to stay in Free tier
+#: Keep 5GB allocated storage to stay in Free tier
+
+#: Adding a DB instance takes about 10 minutes. When the environment update is complete, the DB instance's hostname and other connection information are available to your application through the following environment properties:
+#: <code>RDS_HOSTNAME</code> – The hostname of the DB instance.
+#: <code>RDS_DB_NAME</code> – The database name.
+#: <code>RDS_USERNAME</code> – The username that you configured for your database.
+#: <code>RDS_PASSWORD</code> – The password that you configured for your database.
+#: <code>RDS_PORT</code> – The port on which the DB instance accepts connections. The default value varies between DB engines.
+
+## Modify the configuration file
+##: <code>eb ssh</code>
+##: <code>vi roguemek-config.groovy</code>
+##: <nowiki><update datasource values using above property names, then save/quit></nowiki>
+##: <code>dataSource {</code>
+##: <code>    driverClassName = "org.postgresql.Driver"</code>
+##: <code>    username = System.getProperty("RDS_USERNAME");</code>
+##: <code>    password = System.getProperty("RDS_PASSWORD");</code>
+##: <code>    url = "jdbc:postgresql://"+System.getProperty("RDS_HOSTNAME")+":"+System.getProperty("RDS_PORT")+"/"+(System.getProperty("RDS_DB_NAME"))</code>
+##: <code>}</code>
+
+##: <code>sudo cp roguemek-config.groovy /opt/roguemek/</code>
+
+## In EB console webapp Actions -> Restart App Server to take new configuration
+
+## It will take a bit longer than normal to start up the first time, tail the logs to know when it is done ("Server startup in 418112 ms")
+##: <code>eb ssh</code>
+##: <code>tail -f /var/log/tomcat8/catalina.out</code>
+
+## If AtmosphereMeteor times out with this error, restart webapp
+##: <pre>2016-04-05 01:02:51,300 [Timer-0] ERROR conf.AtmosphereMeteorBootStrap$1  - AtmosphereFramework not found: atmosphereMeteor bean not initialized</pre>
