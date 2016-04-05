@@ -5,6 +5,6 @@
 ;Server Deployment
 : <span class="plainlinks">[https://github.com/harbdog/roguemek/blob/master/BUILD.info Build from Source]</span>
 : <span class="plainlinks">[https://github.com/harbdog/roguemek/blob/master/DEPLOY.info Deploy to Tomcat]</span>
-;Cloud Deployment (Coming Soon)
-: AWS (Amazon Cloud)
-: OpenShift (RedHat Cloud)
+;Cloud Deployment
+: [[Deploying-to-OpenShift-(RedHat-Cloud) | OpenShift (RedHat Cloud)]]
+: [[Deploying-to-AWS-(Amazon-Cloud) | AWS (Amazon Cloud)]]
