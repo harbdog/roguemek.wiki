@@ -1,1 +1,1 @@
-[[https://github.com/harbdog/roguemek/releases | RogueMek Release Info]]
+[https://github.com/harbdog/roguemek/releases RogueMek Release Info]
