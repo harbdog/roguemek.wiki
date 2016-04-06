@@ -41,10 +41,13 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 ##* Customize <code>newUserEnable = "public"</code> - Options are <code>"email"</code>, <code>"public"</code>, <code>"private"</code>, <code>"disable"</code>
 ##* WebSockets used for Staging and Battles don't work in AWS currently... Set the following variable value in the roguemek-config.groovy:
 ##*: <code>hpgTransport = "long-polling"</code>
+##* Make the roguemekdb h2 database file get put in the <code>/opt/roguemek</code> dir, in the dataSource section by uncommenting and modify the provided <code>url</code> property:
+##*: <code>url = "jdbc:h2:/opt/roguemek/roguemekdb;MVCC=TRUE;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE"</code>
 
+##: Then create the <code>/opt/roguemek</code> dir, copy the config file, and assign permissions to the tomcat user:
 ##: <code>sudo mkdir /opt/roguemek</code>
 ##: <code>sudo cp roguemek-config.groovy /opt/roguemek/</code>
-##: <code>sudo chown tomcat /opt/roguemek/roguemek-config.groovy</code>
+##: <code>sudo chown tomcat /opt/roguemek /opt/roguemek/roguemek-config.groovy</code>
 
 ## Delete original database with default admin/password
 ##: <code>eb ssh</code>
@@ -58,10 +61,10 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 #:
 # Login with the custom account credentials and play using local H2 database, or continue to next step to configure a persistent database. 
 #* Be aware that if you use an H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
-#* You can backup the H2 database file from its default location of <code>/usr/share/tomcat8/roguemekdb.h2.db</code>
+#* You can backup the H2 database file from its location of <code>/opt/roguemek/roguemekdb.h2.db</code>
 
 ----
-: ''(OPTIONAL)'' Follow these instructions to use an external database instead of local H2 data file (for example an AWS Postgres database):
+: ''(OPTIONAL)'' Follow these instructions to use an external database instead of local H2 data file (for example an Amazon RDS Postgres database):
 
 : '''NOTE''': For the Free Tier, an external database seems much slower than using the default local H2 database. So I would only recommend going external if you plan on paying for faster machines and scalability.
 
