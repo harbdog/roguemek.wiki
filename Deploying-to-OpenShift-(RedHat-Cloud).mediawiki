@@ -22,7 +22,7 @@ The following instructions will only setup a single instance of RogueMek that wi
 ##: <code>rhc set-env JVM_PERMGEN_RATIO=0.2 -a roguemek</code>
 
 ## Set <code>ROGUEMEK_CONFIG</code> variable for location to the configuration file in the Git repository that we will be copying in later.
-##: <code>rhc set-env ROGUEMEK_CONFIG=../app-root/runtime/repo/RogueMek-config.groovy -a roguemek</code>
+#: <code>rhc set-env ROGUEMEK_CONFIG=../app-root/runtime/repo/RogueMek-config.groovy -a roguemek</code>
 
 ## Restart the instance so the environment variables will be applied
 ##: <code>rhc app-restart roguemek</code>
@@ -38,11 +38,11 @@ The following instructions will only setup a single instance of RogueMek that wi
 ##*: <code>    password = "12345"	// don't use this password, it's the same combination as my luggage</code>  
 ##*: <code>}</code>
 
-##* Set the client <code>hpgTransport<code> to <code>long-polling</code> (since the default <code>websocket</code> currently not supported in OpenShift)
+##* Set the client <code>hpgTransport</code> to <code>long-polling</code> (since the default <code>websocket</code> currently not supported in OpenShift)
 ##*: <code>hpgTransport = "long-polling"</code>
 
 ##* Update the datasource url since the default H2 database location will not work:
-##*: <code>url = "jdbc:h2:../app-root/data/roguemekdb;MVCC=TRUE;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE"</code>
+##: <code>url = "jdbc:h2:../app-root/data/roguemekdb;MVCC=TRUE;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE"</code>
 
 ## Copy the RogueMek.war file into the <code>webapps</code> folder inside the local git repository.
 
@@ -63,11 +63,11 @@ The following instructions will only setup a single instance of RogueMek that wi
 #: <code>rhc app-restart roguemek</code>
 
 #: The RogueMek application will be fully ready when you see a message like this come up in the log:
-#: INFO: Server startup in 186295 ms
-#: 2016-04-08 10:50:31,837 [Timer-0] INFO  conf.AtmosphereMeteorBootStrap$1  - atmosphereMeteor bean initialized
+#: <code>INFO: Server startup in 186295 ms</code>
+#: <code>2016-04-08 10:50:31,837 [Timer-0] INFO  conf.AtmosphereMeteorBootStrap$1  - atmosphereMeteor bean initialized</code>
 
 #:
-# When its done, you should be able to visit your index page (which you can later customize in the <code>src/main/webapp</code> folder of the Git repository):
+# When its finished, you should be able to visit your index page (which you can later customize in the <code>src/main/webapp</code> folder of the Git repository):
 #: http://roguemek-yourdomain.rhcloud.com/
 #: And the RogueMek application will be available here:
 #: http://roguemek-yourdomain.rhcloud.com/RogueMek/
