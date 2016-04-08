@@ -61,9 +61,9 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 #* You can backup the H2 database file from its location of <code>/opt/roguemek/roguemekdb.h2.db</code>
 
 ----
-: ''(OPTIONAL)'' Follow these instructions to use an external database instead of local H2 data file (for example an Amazon RDS Postgres database):
+: ''(OPTIONAL)'' An external database is only required for scalability. Follow these instructions to use an external database instead of local H2 data file (for example an Amazon RDS Postgres database). 
 
-: '''NOTE''': For the Free Tier, an external database seems much slower than using the default local H2 database. So I would only recommend going external if you plan on paying for faster machines and scalability.
+: '''NOTE''': Since you only get one instance in the Free Tier, I would only recommend using an external database if you plan on paying for faster machines and scalability.
 
 # In EB console webapp in Data Tier section select "Create a new RDS Database"
 ## Select Postgres, latest version (currently only Postgres is supported as an external database)
