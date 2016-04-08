@@ -1,7 +1,9 @@
 === AWS (Amazon Cloud) Information ===
 The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you can setup a single instance and run it free for a year. It does require a credit card to setup however, so you should only choose this option if you may plan on running a long term server and don't mind incurring some cost after that first year. Alternatively, if you want a completely free option you may want to consider [[Deploying-to-OpenShift-(RedHat-Cloud) | OpenShift (RedHat Cloud)]] instead, since it doesn't even require a credit card to be entered.
 
-=== Deployment Instructions ===
+=== Deployment Instructions (Non-Scalable) ===
+The following instructions will only setup a single instance of RogueMek that will not scale. However, it requires much fewer steps to get running than one that will scale, so is a good place to start to get familiar with the game and with the Amazon cloud. However, it will be limited in the number of simultaneous games that can be played before affecting server performance, so it is only recommend to create it this way if you only want to try it out or play with a few friends.
+
 # Create Tomcat 8 Elastic Beanstalk using t2.micro in Free tier, upload RogueMek.war during creation.
 #: https://us-west-2.console.aws.amazon.com/elasticbeanstalk/home
 
@@ -56,49 +58,8 @@ The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you 
 ## In EB console webapp Actions -> Restart App Server to take new configuration  
 
 #:
-# Login with the custom account credentials and play using local H2 database, or continue to next step to configure a persistent database. 
-#* Be aware that if you use an H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
+#* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
 #* You can backup the H2 database file from its location of <code>/opt/roguemek/roguemekdb.h2.db</code>
-
-----
-: ''(OPTIONAL)'' An external database is only required for scalability. Follow these instructions to use an external database instead of local H2 data file (for example an Amazon RDS Postgres database). 
-
-: '''NOTE''': Since you only get one instance in the Free Tier, I would only recommend using an external database if you plan on paying for faster machines and scalability.
-
-# In EB console webapp in Data Tier section select "Create a new RDS Database"
-## Select Postgres, latest version (currently only Postgres is supported as an external database)
-## Choose db.t2.micro to stay in Free tier
-## Keep 5GB allocated storage to stay in Free tier
-
-#:
-# Adding a DB instance takes about 10 minutes. When the environment update is complete, the DB instance's hostname and other connection information are available to your application through the following environment properties:
-#: <code>RDS_HOSTNAME</code> – The hostname of the DB instance.
-#: <code>RDS_DB_NAME</code> – The database name.
-#: <code>RDS_USERNAME</code> – The username that you configured for your database.
-#: <code>RDS_PASSWORD</code> – The password that you configured for your database.
-#: <code>RDS_PORT</code> – The port on which the DB instance accepts connections. The default value varies between DB engines.
-
-# Modify the configuration file
-#: <code>eb ssh</code>
-#: <code>vi roguemek-config.groovy</code>
-#: <nowiki><update datasource values using above property names, then save/quit></nowiki>
-#: <code>dataSource {</code>
-#: <code>    driverClassName = "org.postgresql.Driver"</code>
-#: <code>    username = System.getProperty("RDS_USERNAME");</code>
-#: <code>    password = System.getProperty("RDS_PASSWORD");</code>
-#: <code>    url = "jdbc:postgresql://"+System.getProperty("RDS_HOSTNAME")+":"+System.getProperty("RDS_PORT")+"/"+(System.getProperty("RDS_DB_NAME"))</code>
-#: <code>}</code>
-
-#: <code>sudo cp roguemek-config.groovy /opt/roguemek/</code>
-
-# In EB console webapp Actions -> Restart App Server to take new configuration
-
-#: It will take a bit longer than normal to start up the first time, tail the logs to know when it is done ("Server startup in 418112 ms")
-#: <code>eb ssh</code>
-#: <code>tail -f /var/log/tomcat8/catalina.out</code>
-
-# If AtmosphereMeteor times out with this error, restart webapp
-#: <pre>2016-04-05 01:02:51,300 [Timer-0] ERROR conf.AtmosphereMeteorBootStrap$1  - AtmosphereFramework not found: atmosphereMeteor bean not initialized</pre>
 
 === Updating Instructions ===
 When new releases come out, updating is simple. Just grab the war file from the release and select the "Upload and Deploy" option from the AWS elastic beanstalk dashboard.
