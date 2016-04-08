@@ -2,6 +2,8 @@
 The OpenShift environment offers a [https://www.openshift.com/pricing/index.html Free Tier] where you can create up to 3 small "gears" or instances that idle after 24 hours of no traffic. However it doesn't require a credit card to register and isn't limited to only a year like Amazon.
 
 === Deployment Instructions (Non-Scalable) ===
+The following instructions will only setup a single instance of RogueMek that will not scale. However, it requires much fewer steps to get running than one that will scale, so is a good place to start to get familiar with the game and with OpenShift. However, it will be limited in the number of simultaneous games that can be played before affecting server performance, so it is only recommend to create it this way if you only want to try it out or play with a few friends.
+
 # Install and setup the "rhc" command line tools:
 #: [https://developers.openshift.com/managing-your-applications/client-tools.html]
 
