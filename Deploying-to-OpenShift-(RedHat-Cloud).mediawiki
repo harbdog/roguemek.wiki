@@ -1,0 +1,71 @@
+=== OpenShift (RedHat Cloud) Information ===
+The OpenShift environment offers a [https://www.openshift.com/pricing/index.html Free Tier] where you can create up to 3 small "gears" or instances that idle after 24 hours of no traffic. However it doesn't require a credit card to register and isn't limited to only a year like Amazon.
+
+=== Deployment Instructions (Non-Scalable) ===
+# Install and setup the "rhc" command line tools:
+#: [https://developers.openshift.com/managing-your-applications/client-tools.html]
+
+## Create the application using "jbossews-2.0", with any desired name, for example "roguemek".
+##: <code>rhc create-app roguemek jbossews-2.0</code>
+
+## After a few minutes, it will finish and create a Git repository folder with the same name of the application that was created ("roguemek" for example), in the directory in which the create-app command was run. This repository folder will be used later to configure and upload the RogueMek war file.
+
+#:
+# Some custom environment variables are needed to get RogueMek working on these small gears.
+
+## Increase JVM Heap memory  (fox example, if using application name "roguemek") to over 300 MB (512MB x 0.5 = 307.2MB)
+##: <code>rhc set-env JVM_HEAP_RATIO=0.6 -a roguemek</code>
+
+## Increase JVM PermGen space to over 100MB (512MB x 0.2 = 102.4)
+##: <code>rhc set-env JVM_PERMGEN_RATIO=0.2 -a roguemek</code>
+
+## Set <code>ROGUEMEK_CONFIG</code> variable for location to the configuration file in the Git repository that we will be copying in later.
+##: <code>rhc set-env ROGUEMEK_CONFIG=../app-root/runtime/repo/RogueMek-config.groovy -a roguemek</code>
+
+## Restart the instance so the environment variables will be applied
+##: <code>rhc app-restart roguemek</code>
+
+#:
+# Copy the [https://github.com/harbdog/roguemek/blob/master/RogueMek-config.groovy RogueMek-config.groovy] file into the folder of the local git repository that was created in step #1.
+
+## Customize the <code>RogueMek-config.groovy</code> file, making at least the following changes to the file:
+##* Change default admin username (email), callsign and password
+##*: <code>admin {		// required super user administrator user to create during init</code>
+##*: <code>    username = "your@email.com"</code>
+##*: <code>    callsign = "SpaceballOne"</code>
+##*: <code>    password = "12345"	// don't use this password, it's the same combination as my luggage</code>  
+##*: <code>}</code>
+
+##* Set the client <code>hpgTransport<code> to <code>long-polling</code> (since the default <code>websocket</code> currently not supported in OpenShift)
+##*: <code>hpgTransport = "long-polling"</code>
+
+##* Update the datasource url since the default H2 database location will not work:
+##*: <code>url = "jdbc:h2:../app-root/data/roguemekdb;MVCC=TRUE;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE"</code>
+
+## Copy the RogueMek.war file into the <code>webapps</code> folder inside the local git repository.
+
+## Add, commit and push the files
+##: <code>cd roguemek</code>
+##: <code>git add .</code>
+##: <code>git commit -am "roguemek initial launch"</code>
+##: <code>git push</code>
+
+#:
+# Connect to the application with ssh, and tail the logs to know when the server is fully started.
+
+#: <code>rhc ssh roguemek</code>
+#: <code>tail -f */logs/*.log</code>
+
+#: The first time loading the application will take a long time (over 10 minutes), and AtmosphereMeteor will time out and the application won't work properly. Just restart the app server again and it should load faster since the initial data load will have already been completed (around 4 minutes or less).
+
+#: <code>rhc app-restart roguemek</code>
+
+#: The RogueMek application will be fully ready when you see a message like this come up in the log:
+#: INFO: Server startup in 186295 ms
+#: 2016-04-08 10:50:31,837 [Timer-0] INFO  conf.AtmosphereMeteorBootStrap$1  - atmosphereMeteor bean initialized
+
+#:
+# When its done, you should be able to visit your index page (which you can later customize in the <code>src/main/webapp</code> folder of the Git repository):
+#: http://roguemek-yourdomain.rhcloud.com/
+#: And the RogueMek application will be available here:
+#: http://roguemek-yourdomain.rhcloud.com/RogueMek/
