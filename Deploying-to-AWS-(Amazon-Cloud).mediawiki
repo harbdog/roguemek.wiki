@@ -57,6 +57,9 @@ The following instructions will only setup a single instance of RogueMek that wi
 
 ## In EB console webapp Actions -> Restart App Server to take new configuration  
 
+## The application will take up to several minutes to be ready before you can access RogueMek from the URL for your application:
+##: For example, if it was created with the name "my-roguemek": <code>http://my-roguemek.us-west-2.elasticbeanstalk.com/</code>
+
 #:
 #* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
 #* You can backup the H2 database file from its location of <code>/opt/roguemek/roguemekdb.h2.db</code>
