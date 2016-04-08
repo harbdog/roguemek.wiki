@@ -73,3 +73,7 @@ The following instructions will only setup a single instance of RogueMek that wi
 #: '''http://roguemek-yourdomain.rhcloud.com/'''
 #: And the RogueMek application will be available here:
 #: '''http://roguemek-yourdomain.rhcloud.com/RogueMek/'''
+
+#:
+#* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
+#* You can backup the H2 database file from its location of <code>~/app-root/data/roguemekdb.h2.db</code>
