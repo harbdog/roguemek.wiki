@@ -1,0 +1,5 @@
+The following guides are now available to get starting deploying RogueMek as your own cloud application. There are a couple of free options out there which have step-by-step instructions:
+
+: [[Deploying-to-OpenShift-(RedHat-Cloud) | OpenShift (RedHat Cloud)]]
+
+: [[Deploying-to-AWS-(Amazon-Cloud) | AWS (Amazon Cloud)]]
