@@ -2,7 +2,7 @@
 The AWS environment offers a [https://aws.amazon.com/free/ Free Tier] where you can setup a single instance and run it free for a year. It does require a credit card to setup however, so you should only choose this option if you may plan on running a long term server and don't mind incurring some cost after that first year. Alternatively, if you want a completely free option you may want to consider [[Deploying-to-OpenShift-(RedHat-Cloud) | OpenShift (RedHat Cloud)]] instead, since it doesn't even require a credit card to be entered.
 
 === Deployment Instructions (Non-Scalable) ===
-The following instructions will only setup a single instance of RogueMek that will not scale. However, it requires much fewer steps to get running than one that will scale, so is a good place to start to get familiar with the game and with the Amazon cloud. However, it will be limited in the number of simultaneous games that can be played before affecting server performance, so it is only recommend to create it this way if you only want to try it out or play with a few friends.
+The following instructions will only setup a single instance of RogueMek that will not scale. However, it requires much fewer steps to get running than one that will scale, so is a good place to start to get familiar with the game and with the Amazon cloud. However, it will be limited in the number of simultaneous games that can be played before affecting server performance, so it is only recommended to create it this way if you want to try it out or play with a few friends.
 
 # Create Tomcat 8 Elastic Beanstalk using t2.micro in Free tier, upload RogueMek.war during creation.
 #: https://us-west-2.console.aws.amazon.com/elasticbeanstalk/home
