@@ -1,4 +1,4 @@
-=== OpenShift (RedHat Cloud) Information ===
+== OpenShift (RedHat Cloud) Information ==
 The OpenShift environment offers a [https://www.openshift.com/pricing/index.html Free Plan] where you can create up to 3 small "gears" or instances that idle after 24 hours of no traffic. However it doesn't require a credit card to register and doesn't expire.
 
 === Deployment Instructions (Non-Scalable) ===
@@ -75,10 +75,12 @@ The following instructions will only setup a single instance of RogueMek that wi
 
 #:
 #* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
-#* You can backup the H2 database file from its location of <code>~/app-root/data/roguemekdb.h2.db</code>
 
+=== Creating Backups ===
+* You can backup the entire application by running the command <code>rhc snapshot-save roguemek</code>
+* Or, you can backup just the H2 database file from its location in the application <code>~/app-root/data/roguemekdb.h2.db</code> using scp
 
-=== Notes ===
+== Notes ==
 * If you see the following error when running some certain '''rhc''' commands, such as <code>rhc tail</code>, but you can still connect using <code>rhc ssh</code>...
 *: <code>Could not parse PKey: no start line</code>
 *: ...it is likely because you have installed the wrong version of Ruby that '''rhc''' supports. Be sure you are using exactly the version specified by the [https://developers.openshift.com/managing-your-applications/client-tools.html instructions].
