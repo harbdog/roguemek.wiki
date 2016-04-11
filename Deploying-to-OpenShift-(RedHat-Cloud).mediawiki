@@ -9,8 +9,8 @@ The following instructions will only setup a single instance of RogueMek that wi
 
 ## Create the application using "jbossews-2.0", with any desired name, for example "roguemek".
 ##: <code>rhc create-app roguemek jbossews-2.0</code>
-## The name you choose will be part of the URL you will later use to access it
-##: The above example would create it like this: '''http://roguemek-yourdomain.rhcloud.com/'''
+## The name you choose will be part of the URL you will later use to access it. The above example would create it like this:
+##: ''http://roguemek-yourdomain.rhcloud.com/''
 
 ## After a few minutes, it will finish and create a Git repository folder with the same name of the application that was created ("roguemek" for example), in the directory in which the create-app command was run. This repository folder will be used later to configure and upload the RogueMek war file.
 
