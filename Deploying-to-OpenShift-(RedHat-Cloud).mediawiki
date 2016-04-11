@@ -55,10 +55,9 @@ The following instructions will only setup a single instance of RogueMek that wi
 ##: <code>git push</code>
 
 #:
-# Connect to the application with ssh, and tail the logs to know when the server is fully started.
+# Tail the logs to know when the server is fully started.
 
-#: <code>rhc ssh roguemek</code>
-#: <code>tail -f */logs/*.log</code>
+#: <code>rhc tail roguemek</code>
 
 #: The first time loading the application will take a long time (over 10 minutes), and AtmosphereMeteor will time out and the application won't work properly. Just restart the app server again and it should load faster since the initial data load will have already been completed (around 4 minutes or less).
 
@@ -77,3 +76,9 @@ The following instructions will only setup a single instance of RogueMek that wi
 #:
 #* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
 #* You can backup the H2 database file from its location of <code>~/app-root/data/roguemekdb.h2.db</code>
+
+
+=== Notes ===
+* If you see the following error when running some certain '''rhc''' commands, such as <code>rhc tail</code>, but you can still connect using <code>rhc ssh</code>...
+*: <code>Could not parse PKey: no start line</code>
+*: ...it is likely because you have installed the wrong version of Ruby that '''rhc''' supports. Be sure you are using exactly the version specified by the [https://developers.openshift.com/managing-your-applications/client-tools.html instructions].
