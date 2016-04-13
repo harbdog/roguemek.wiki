@@ -24,7 +24,7 @@ The following instructions will only setup a single instance of RogueMek that wi
 ##: <code>rhc set-env JVM_PERMGEN_RATIO=0.2 -a roguemek</code>
 
 ## Set <code>ROGUEMEK_CONFIG</code> variable for location to the configuration file in the Git repository that we will be copying in later.
-#: <code>rhc set-env ROGUEMEK_CONFIG=../app-root/runtime/repo/RogueMek-config.groovy -a roguemek</code>
+#: <code>rhc set-env ROGUEMEK_CONFIG='$OPENSHIFT_REPO_DIR/RogueMek-config.groovy' -a roguemek</code>
 
 ## Restart the instance so the environment variables will be applied
 ##: <code>rhc app-restart roguemek</code>
