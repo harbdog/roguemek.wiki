@@ -1,0 +1,52 @@
+== Keyboard Shortcuts ==
+
+If using a keyboard to play RogueMek, the following keys can be pressed for their corresponding actions. These keys cannot yet be bound to another key:
+
+{| class="wikitable"
+|-
+! Action !! Key !! Alternates
+|-
+| Turn Left (Counter-Clockwise) || A || Left Arrow
+|-
+| Turn Right (Clockwise) || D || Right Arrow
+|-
+| Move Forward || W || Up Arrow
+|-
+| Move Backward || B || Down Arrow
+|-
+| Enable Jump Jets || J ||
+|-
+| Skip Turn || Spacebar || Enter, Period (.)
+|-
+| Target Next Enemy || R ||
+|-
+| Target Previous Enemy || E ||
+|-
+| Clear Target || Esc ||
+|-
+| Toggle weapon # to fire || Number Keys (1 - 0) ||
+|-
+| Fire selected weapons || Spacebar || Enter, Period (.)
+|-
+| Toggle Punch || P ||
+|-
+| Toggle Kick || K ||
+|-
+| Toggle Charge || C ||
+|-
+| Toggle Death From Above (DFA) || V ||
+|-
+| Toggle Isometric Display || Back Tick (` same key as Tilde~ usually) ||
+|- 
+| Toggle Fullscreen Mode || Home ||
+|- 
+| Zoom In || Equals (= same key as Plus+ usually) ||
+|-
+| Zoom Out || Minus (-) ||
+|-
+| Scale UI Down || Left Bracket [ ||
+|-
+| Scale UI Up || Right Bracket ] ||
+|-
+| Show Settings || Question (?) ||
+|}
