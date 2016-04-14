@@ -42,9 +42,9 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 | Zoom Out || Minus (-) ||
 |-
-| Scale UI Down || Left Bracket [ ||
+| Scale UI Down || Left Bracket <code>[</code> ||
 |-
-| Scale UI Up || Right Bracket ] ||
+| Scale UI Up || Right Bracket <code>]</code> ||
 |-
 | Show Settings || Question (?) ||
 |}
