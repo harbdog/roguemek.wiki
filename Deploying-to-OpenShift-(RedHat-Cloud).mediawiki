@@ -1,7 +1,7 @@
-== OpenShift (RedHat Cloud) Information ==
+= OpenShift (RedHat Cloud) Information =
 The OpenShift environment offers a [https://www.openshift.com/pricing/index.html Free Plan] where you can create up to 3 small "gears" or instances that idle after 24 hours of no traffic. However it doesn't require a credit card to register and doesn't expire.
 
-== Deployment Instructions (Non-Scalable) ==
+= Deployment Instructions (Non-Scalable) =
 The following instructions will only setup a single instance of RogueMek that will not scale. However, it requires much fewer steps to get running than one that will scale, so is a good place to start to get familiar with the game and with OpenShift. However, it will be limited in the number of simultaneous games that can be played before affecting server performance, so it is only recommended to create it this way if you want to try it out or play with a few friends.
 
 There are a few ways to get started, beginning with the easiest:
@@ -10,7 +10,7 @@ There are a few ways to get started, beginning with the easiest:
 * Create from scratch using the "rhc" command line tools
 
 
-=== Quickstart from Web ===
+== Option 1: Quickstart from Web ==
 # Go to the application console:
 #: https://openshift.redhat.com/app/console/applications
 # Create a new application
@@ -29,11 +29,11 @@ There are a few ways to get started, beginning with the easiest:
 # You will want to immediately Register your first user since it will be created as an administrator user.
 
 
-=== Quickstart from Command Line ===
+== Option 2: Quickstart from Command Line ==
 # Install and setup the "rhc" command line tools:
 #: https://developers.openshift.com/managing-your-applications/client-tools.html
 #:
-# Create the application using the quickstart repository as the base code:
+# Create the application from the quickstart repository code:
 #: <code>rhc create-app roguemek jbossews-2.0 --from-code=https://github.com/harbdog/roguemek-openshift-quickstart</code>
 #:
 # Tail the logs to know when the server is fully started.
@@ -47,8 +47,8 @@ There are a few ways to get started, beginning with the easiest:
 #: For example: <code>http://roguemek-yourdomain.rhcloud.com/</code>
 #: You will want to immediately Register your first user since it will be created as an administrator user.
 
-{{anchor|Create from Scratch}}
-=== Create from Scratch ===
+
+== Option 3: Create from Scratch ==
 # Install and setup the "rhc" command line tools:
 #: [https://developers.openshift.com/managing-your-applications/client-tools.html]
 
@@ -121,7 +121,7 @@ There are a few ways to get started, beginning with the easiest:
 #:
 #* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
 
-== Custom Configuration ==
+= Custom Configuration =
 After you have created your application, there are some RogueMek specific configuration options you may want to use. These can be modified in the <code>RogueMek-config.groovy</code> file located in the Git repository associated with your application.
 
 * Custom front page header banner
@@ -132,11 +132,11 @@ After making your changes, commit and push the changes to have the server update
  git commit -am "updated configuration file"
  git push
 
-== Creating Backups ==
+= Creating Backups =
 * You can backup the entire application by running the command <code>rhc snapshot-save roguemek</code>
 * Or, you can backup just the H2 database file from its location in the application <code>~/app-root/data/roguemekdb.h2.db</code> using scp
 
-== Notes ==
+= Notes =
 * If you see the following error when running some certain '''rhc''' commands, such as <code>rhc tail</code>, but you can still connect using <code>rhc ssh</code>...
 *: <code>Could not parse PKey: no start line</code>
 *: ...it is likely because you have installed the wrong version of Ruby that '''rhc''' supports. Be sure you are using exactly the version specified by the [https://developers.openshift.com/managing-your-applications/client-tools.html instructions].
