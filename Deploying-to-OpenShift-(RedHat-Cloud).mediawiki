@@ -9,7 +9,7 @@ There are a few ways to get started, beginning with the easiest:
 * [[#Quickstart from Command Line | Create using a Quickstart from the "rhc" command line tools]]
 * [[#Create from Scratch | Create from scratch using the "rhc" command line tools]]
 
-
+{{anchor|Quickstart from Web}}
 === Quickstart from Web ===
 # Go to the application console:
 #: https://openshift.redhat.com/app/console/applications
@@ -25,7 +25,7 @@ There are a few ways to get started, beginning with the easiest:
 #:
 # You will want to immediately Register your first user since it will be created as an administrator user.
 
-
+{{anchor|Quickstart from Command Line}}
 === Quickstart from Command Line ===
 # Install and setup the "rhc" command line tools:
 #: https://developers.openshift.com/managing-your-applications/client-tools.html
@@ -44,7 +44,7 @@ There are a few ways to get started, beginning with the easiest:
 #: For example: <code>http://roguemek-yourdomain.rhcloud.com/</code>
 #: You will want to immediately Register your first user since it will be created as an administrator user.
 
-
+{{anchor|Create from Scratch}}
 === Create from Scratch ===
 # Install and setup the "rhc" command line tools:
 #: [https://developers.openshift.com/managing-your-applications/client-tools.html]
