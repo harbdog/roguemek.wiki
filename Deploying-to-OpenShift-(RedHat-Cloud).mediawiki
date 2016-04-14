@@ -118,6 +118,17 @@ There are a few ways to get started, beginning with the easiest:
 #:
 #* Be aware that by using a local H2 database, it will be deleted if your instance ever gets terminated/deleted, while an external database will not.
 
+== Custom Configuration ==
+After you have created your application, there are some RogueMek specific configuration options you may want to use. These can be modified in the <code>RogueMek-config.groovy</code> file located in the Git repository associated with your application.
+
+* Custom front page header banner
+* New user registration options (default is public; options include private, email confirmation, and disabled)
+* Email authentication setup for email registration confirmation and forgotten passwords
+
+After making your changes, commit and push the changes to have the server updated
+ git commit -am "updated configuration file"
+ git push
+
 == Creating Backups ==
 * You can backup the entire application by running the command <code>rhc snapshot-save roguemek</code>
 * Or, you can backup just the H2 database file from its location in the application <code>~/app-root/data/roguemekdb.h2.db</code> using scp
