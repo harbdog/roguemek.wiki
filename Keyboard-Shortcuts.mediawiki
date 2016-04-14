@@ -34,11 +34,11 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 | Toggle Death From Above (DFA) || V ||
 |-
-| Toggle Isometric Display || Back Tick (` same key as Tilde~ usually) ||
+| Toggle Isometric Display || Back Tick (` same key as Tilde~) ||
 |- 
 | Toggle Fullscreen Mode || Home ||
 |- 
-| Zoom In || Equals (= same key as Plus+ usually) ||
+| Zoom In || Equals (= same key as Plus+) ||
 |-
 | Zoom Out || Minus (-) ||
 |-
