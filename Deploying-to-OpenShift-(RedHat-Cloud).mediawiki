@@ -24,7 +24,7 @@ There are a few ways to get started, beginning with the easiest:
 ##:
 ## Create Application, and wait. It will take over 10 minutes to fully start up the first time, even after the page says it was created.  
 #:
-# To watch it progress to know when it finishes you will need to follow the instructions to install the "rhc" command line tools in the next section (but skip the create part), then Tailing the logs using <code>rhc tail roguemek</code>.
+# To watch it progress to know when it finishes you will need to follow the instructions to install the "rhc" command line tools in the next section (but skip the create part), then "Tail" the logs using <code>rhc tail roguemek</code>.
 #:
 # You will want to immediately Register your first user since it will be created as an administrator user.
 
