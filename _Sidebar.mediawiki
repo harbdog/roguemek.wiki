@@ -1,5 +1,6 @@
 '''[[home | Home]]'''
 ;Gameplay
+: [[Keyboard-Shortcuts | Keyboard Shortcuts]]
 : [[Weapons-Cheatsheet | Weapons Cheatsheet]]
 ----
 ;Server Deployment
