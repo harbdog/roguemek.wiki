@@ -1,50 +1,64 @@
 If using a keyboard to play RogueMek, the following keys can be pressed for their corresponding actions. These keys cannot yet be bound to another key:
 
+
+=== Movement ===
 {| class="wikitable"
 |-
 ! Action !! Key !! Alternates
 |-
-| Move Forward || W || Up Arrow
+| Move Forward || <code>W</code> || Up Arrow
 |-
-| Move Backward || S || Down Arrow
+| Move Backward || <code>S</code> || Down Arrow
 |-
-| Turn Left (Counter-Clockwise) || A || Left Arrow
+| Turn Left (Counter-Clockwise) || <code>A</code> || Left Arrow
 |-
-| Turn Right (Clockwise) || D || Right Arrow
+| Turn Right (Clockwise) || <code>D</code> || Right Arrow
 |-
-| Enable Jump Jets || J ||
+| Enable Jump Jets || <code>J</code> ||
 |-
-| Skip Turn || Spacebar || Enter, Period (.)
+| Skip Turn || <code>Space</code> || Enter, Period (<code>.</code>)
+|}
+
+=== Combat ===
+{| class="wikitable"
 |-
-| Target Next Enemy || R ||
+! Action !! Key !! Alternates
 |-
-| Target Previous Enemy || E ||
+| Target Next Enemy || <code>R</code> ||
 |-
-| Clear Target || Esc ||
+| Target Previous Enemy || <code>E</code> ||
 |-
-| Toggle weapon # to fire || Number Keys (1 - 0) ||
+| Clear Target || <code>Esc</code> ||
 |-
-| Fire selected weapons || Spacebar || Enter, Period (.)
+| Toggle weapon # to fire || Number Keys (<code>1</code> - <code>0</code>) ||
 |-
-| Toggle Punch || P ||
+| Fire selected weapons || <code>Space</code> || Enter, Period (<code>.</code>)
 |-
-| Toggle Kick || K ||
+| Toggle Punch || <code>P</code> ||
 |-
-| Toggle Charge || C ||
+| Toggle Kick || <code>K</code> ||
 |-
-| Toggle Death From Above (DFA) || V ||
+| Toggle Charge || <code>C</code> ||
 |-
-| Toggle Isometric Display || Back Tick (` same key as Tilde~) ||
+| Toggle Death From Above (DFA) || <code>V</code> ||
+|}
+
+=== Other ===
+{| class="wikitable"
+|-
+! Action !! Key !! Alternates
+|-
+| Toggle Isometric Display || Back Tick <code>`</code> (same key as Tilde<code>~</code>) ||
 |- 
-| Toggle Fullscreen Mode || Home ||
+| Toggle Fullscreen Mode || <code>Home</code> ||
 |- 
-| Zoom In || Equals (= same key as Plus+) ||
+| Zoom In || Equals <code>=</code> (same key as Plus<code>+</code>) ||
 |-
-| Zoom Out || Minus (-) ||
+| Zoom Out || Minus <code>-</code> ||
 |-
 | Scale UI Down || Left Bracket <code>[</code> ||
 |-
 | Scale UI Up || Right Bracket <code>]</code> ||
 |-
-| Show Settings || Question (?) ||
+| Show Settings || Question (<code>?</code>) ||
 |}
