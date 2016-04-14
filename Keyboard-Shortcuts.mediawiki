@@ -4,13 +4,13 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 ! Action !! Key !! Alternates
 |-
-| Turn Left (Counter-Clockwise) || A || Left Arrow
-|-
-| Turn Right (Clockwise) || D || Right Arrow
-|-
 | Move Forward || W || Up Arrow
 |-
 | Move Backward || S || Down Arrow
+|-
+| Turn Left (Counter-Clockwise) || A || Left Arrow
+|-
+| Turn Right (Clockwise) || D || Right Arrow
 |-
 | Enable Jump Jets || J ||
 |-
