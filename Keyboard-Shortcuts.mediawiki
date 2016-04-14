@@ -1,5 +1,3 @@
-== Keyboard Shortcuts ==
-
 If using a keyboard to play RogueMek, the following keys can be pressed for their corresponding actions. These keys cannot yet be bound to another key:
 
 {| class="wikitable"
