@@ -10,7 +10,7 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 | Move Forward || W || Up Arrow
 |-
-| Move Backward || B || Down Arrow
+| Move Backward || S || Down Arrow
 |-
 | Enable Jump Jets || J ||
 |-
