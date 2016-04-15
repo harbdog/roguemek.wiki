@@ -1,7 +1,7 @@
 === Deploying to Cloud Services ===
 The following guides are now available to get starting deploying RogueMek as your own cloud application. There are a couple of free options out there which have step-by-step instructions:
 
-: [[Deploying-to-OpenShift-(RedHat-Cloud) | OpenShift (RedHat Cloud)]] - Free with no trial period or credit card needed (Quickstart available)
+: [[Deploying-to-OpenShift-(RedHat-Cloud) | OpenShift (RedHat Cloud)]] - Free with no trial period or credit card needed ([[Deploying to OpenShift (RedHat Cloud)#Quickstart_from_Web|QuickStart]])
 
 : [[Deploying-to-AWS-(Amazon-Cloud) | AWS (Amazon Cloud)]] - Free only for a year, credit card required
 
