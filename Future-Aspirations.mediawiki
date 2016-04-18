@@ -1,0 +1,18 @@
+== Future Feature Possibilities ==
+
+Here is a glimpse of the features envisioned for the future of '''RogueMek''', in no particular order of importance or release time frame:
+
+* '''Server Scalability'''
+*: so a single set of servers can host any number of simultaneous games
+* '''Artificial Intelligence'''
+*: for PvE and Cooperative play
+* '''Mech Customization'''
+*: to tweak your loadout
+* '''Tanks, Aerospace, and Infantry'''
+*: for Combined Arms games
+* '''Randomly Generated Maps'''
+*: for unlimited battlefield possibilities
+* '''Randomly Generated Missions'''
+*: earn CBills, buy things, enhance pilot skills, that kind of thing
+* '''Repair and Rearm'''
+*: some combat missions may have a cost
