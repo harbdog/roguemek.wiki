@@ -16,7 +16,7 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 | Enable Jump Jets || <code>J</code> ||
 |-
-| Skip Turn || <code>Space</code> || Enter, Period (<code>.</code>)
+| Skip Turn || <code>Space</code> || Enter, Period <code>.</code>
 |}
 
 === Combat ===
@@ -32,7 +32,7 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 | Toggle weapon # to fire || Number Keys (<code>1</code> - <code>0</code>) ||
 |-
-| Fire selected weapons || <code>Space</code> || Enter, Period (<code>.</code>)
+| Fire selected weapons || <code>Space</code> || Enter, Period <code>.</code>
 |-
 | Toggle Punch || <code>P</code> ||
 |-
@@ -60,5 +60,5 @@ If using a keyboard to play RogueMek, the following keys can be pressed for thei
 |-
 | Scale UI Up || Right Bracket <code>]</code> ||
 |-
-| Show Settings || Question (<code>?</code>) ||
+| Show Settings || Question <code>?</code> ||
 |}
