@@ -146,3 +146,6 @@ After making your changes, commit and push the changes to have the server update
 * If you see the following error when running some certain '''rhc''' commands, such as <code>rhc tail</code>, but you can still connect using <code>rhc ssh</code>...
 *: <code>Could not parse PKey: no start line</code>
 *: ...it is likely because you have installed the wrong version of Ruby that '''rhc''' supports. Be sure you are using exactly the version specified by the [https://developers.openshift.com/managing-your-applications/client-tools.html instructions].
+
+* The following AtmosphereFramework warnings that appear in the server logs during startup can be ignored, they are normal and do not indicate a problem has occurred:
+*: <code>WARN  util.IOUtils  - META-INF/services/org.atmosphere.cpr.AtmosphereFramework not found in class loader</code>
