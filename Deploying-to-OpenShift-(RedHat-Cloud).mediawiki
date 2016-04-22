@@ -37,7 +37,7 @@ There are a few options for getting started, beginning with the easiest:
 # Install and setup the "rhc" command line tools:
 #: https://developers.openshift.com/managing-your-applications/client-tools.html
 #:
-# Create the application from the quickstart repository code:
+# Create the application from the quickstart repository code with the following command as one continuous line:
 #: <code>rhc create-app roguemek jbossews-2.0 --from-code=https://github.com/harbdog/roguemek-openshift-quickstart</code>
 #:
 # Tail the logs to know when the server is fully started.
