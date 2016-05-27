@@ -141,6 +141,7 @@ After making your changes, commit and push the changes to have the server update
 = Creating Backups =
 * You can backup the entire application by running the command <code>rhc snapshot-save roguemek</code>
 * Or, you can backup just the H2 database file from its location in the application <code>~/app-root/data/roguemekdb.h2.db</code> using scp
+* To view the H2 database remotely, login as a ROOT level user and access the <code>/dbconsole</code> context root, then connect to <code>jdbc:h2:../app-root/data/roguemekdb</code> as the URL.
 
 = Notes =
 * If you see the following error when running some certain '''rhc''' commands, such as <code>rhc tail</code>, but you can still connect using <code>rhc ssh</code>...
